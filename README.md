@@ -1,5 +1,7 @@
 # Pixel Arcade
 
+**English** | [Français](README.fr.md)
+
 Pixel Arcade is a retro-styled website for an online gaming centre. Players create an account, sign in, and reach a dashboard of games, a profile page and their game history. Three of us built it for CS 215 at the University of Regina in Winter 2026, with PHP, MariaDB and plain JavaScript, and no framework.
 
 ![The dashboard, with pixel-art chess, coin flip and tic-tac-toe](docs/dashboard.jpg)
