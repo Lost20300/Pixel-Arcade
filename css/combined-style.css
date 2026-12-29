@@ -1,0 +1,941 @@
+/* ========================================= */
+/* 1. GLOBAL CONFIG 
+/* ========================================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Press Start 2P', cursive;
+    height: 100vh;
+    color: white;
+    overflow: hidden; /*Prevents scrolling if image overflows */
+    scroll-behavior: smooth;
+}
+
+/* ========================================= */
+/* 2. LAYOUT              
+/* ========================================= */
+.main-container {
+    display: grid;
+    height: 100%;
+    width: 100%;
+    place-items: center; 
+    position: relative; /*Important to stay above background */
+    z-index: 10;        /*Ensures form is clickable */
+}
+
+/* ========================================= */
+/* BACKGROUND SLIDER (Login Page)       
+/* ========================================= */
+.pixel-carousel {
+    position: fixed; /* Stuck to the screen */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;     /* Behind everything else */
+    background-color: #000;
+}
+
+.carousel-track {
+    display: flex;
+    width: 400%;
+    height: 100%;
+    animation: scrollSlides 16s linear infinite;
+}
+
+.slide {
+    width: 25%;      
+    height: 100%;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Image fills screen without distortion */
+    opacity: 0.6;      /* Darkens image to see form better */
+}
+
+/* ========================================= */
+/* 4. THE "PIXEL ART" BOX (FORM)             */
+/* ========================================= */
+.pixel-box {
+    background-color: rgba(0, 0, 0, 0.75); 
+    border: 4px solid #fff;
+    padding: 40px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 8px 8px 0px #000; 
+    /*  Fade-in animation (Optional but cool) */
+    animation: fadeIn 1s ease-out;
+}
+
+h2 {
+    color: #a4ebf3; 
+    margin-top: 0;
+    font-size: 24px;
+    text-shadow: 2px 2px 0px #000;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    text-align: left;
+    font-size: 12px;
+    color: #e0e0e0;
+    margin-bottom: 0px;
+}
+
+input {
+    padding: 15px;
+    background-color: #000;
+    border: 2px solid #a4ebf3;
+    color: #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    outline: none;
+}
+
+input:focus {
+    background-color: #222;
+    border-color: #fff;
+}
+
+button {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #a4ebf3;
+    border: 4px solid #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    color: #000;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #000;
+}
+
+button:hover {
+    background-color: #fff;
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000;
+}
+
+a {
+    color: #00ff48;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #fff;
+}
+
+.small-text {
+    font-size: 10px;
+    margin-top: 20px;
+    line-height: 1.5;
+}
+.signup-background{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 400%;       /* 4 images = 400% */
+    height: 100%;
+    z-index: -1;
+    display: flex;
+    
+    /* Animation fluide */
+    animation: scrollLogin 40s linear infinite; 
+    will-change: transform; 
+}
+
+.signup-background img {
+    width: 25%;        /* 100% divisé par 4 images = 25% */
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* L'effet miroir pour les images paires */
+.signup-background .flipped {
+    transform: scaleX(-1);
+}
+
+/* L'animation */
+@keyframes scrollLogin {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        /* On déplace de 50% du conteneur total.
+           50% de 400% = 200% (soit exactement 2 images).
+           Donc on arrive sur la 3ème image (Normale) 
+           qui est identique à la 1ère. Boucle parfaite ! */
+        transform: translateX(-50%);
+    }
+}
+/* ========================================= */
+/* GENERAL ANIMATIONS */
+/* ========================================= */
+@keyframes scrollSlides {
+    from { transform: translateX(0%); }
+    to   { transform: translateX(-75%); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .pixel-box { padding: 20px; }
+    h2 { font-size: 18px; }
+    input, button { padding: 10px; }
+}
+
+/* ========================================= */
+/* DASHBOARD STYLE */
+/* ========================================= */
+
+body.dashboard-body {
+    overflow-y: auto; /*Allows vertical scrolling */
+    min-height: 100vh;
+    
+    /* BACKGROUND CONFIGURATION */
+    background-color: #1a1a24;
+    background-image: url('../images/dashboaard.png'); 
+    background-repeat: repeat; /* Repeats image everywhere */
+    
+    /* THE MAGIC ANIMATION */
+    /* Name, Duration, Linear, Infinite */
+    animation: moveSpace 40s linear infinite;
+}
+
+/* ANIMATION DEFINITION */
+@keyframes moveSpace {
+    from { 
+        /* Start position */
+        background-position: 0 0; 
+    }
+    to { 
+        /* End position */
+        /* Moves image 1000px right and down */
+        background-position: 1000px 1000px; 
+    }
+}
+
+/* HEADER GLOBAL / GLOBAL HEADER */
+
+.bg-img{
+    
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 400%;       /* 4 images = 400% */
+    height: 100%;
+    z-index: -1;
+    display: flex;
+    
+    /* Animation fluide */
+    animation: scrollLogin 40s linear infinite; 
+    will-change: transform; 
+}
+
+.bg-img img {
+    width: 25%;        /* 100% divisé par 4 images = 25% */
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* L'effet miroir pour les images paires */
+.bg-img .flipped {
+    transform: scaleX(-1);
+}
+
+/* L'animation */
+@keyframes scrollLogin {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        /* On déplace de 50% du conteneur total.
+           50% de 400% = 200% (soit exactement 2 images).
+           Donc on arrive sur la 3ème image (Normale) 
+           qui est identique à la 1ère. Boucle parfaite ! */
+        transform: translateX(-50%);
+    }
+}
+
+.main-header {
+    background-color: #000;
+    border-bottom: 4px solid #fff;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between; /* Logo left, Menu right */
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0px 4px 0px rgba(0,0,0,0.5);
+}
+
+.main-header .logo {
+    color: #a4ebf3;
+    font-size: 16px;
+    text-shadow: 2px 2px 0px #fff;
+}
+
+.main-header ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+.main-header a {
+    color: #fff;
+    font-size: 10px;
+    padding: 10px;
+    border: 2px solid transparent;
+}
+
+.main-header a:hover, .main-header a.active {
+    border-color: #00ff48;
+    color: #00ff48;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* MAIN CONTAINER */
+.dashboard-container {
+    max-width: 80%; 
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* GAMES GRID */
+.section-title {
+    color: #a4ebf3;
+    border-bottom: 4px solid #fff;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    display: inline-block;
+}
+
+.games-grid {
+    display: grid;
+    /* Automatic column creation (Responsive) */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* GAME CARD STYLE */
+.game-card {
+    background-color: #000;
+    border: 4px solid #fff;
+    box-shadow: 6px 6px 0px #000;
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0px #00ff48; /* Shadow turns green on hover */
+    border-color: #00ff48;
+}
+
+.card-image {
+    height: 150px;
+    background-color: #333;
+    overflow: hidden;
+    border-bottom: 4px solid #fff;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1; /* Fills empty space */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-info h3 {
+    margin: 0 0 15px 0;
+    color: #fff;
+    font-size: 14px;
+}
+
+.play-link {
+    color: #00ff48;
+    font-size: 10px;
+    align-self: flex-end; /*Puts link to the right */
+}
+
+/* Locked Card / Coming soon */
+.game-card.locked {
+    opacity: 0.5;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    border-style: dashed;
+}
+
+/* Responsive for Dashboard */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* ================================================= */
+/* NEW CODE: HERO SECTION WITH SCROLLING BACKGROUND  */
+/* (Replaces old static grid code)                   */
+/* ================================================= */
+
+/* 1.Main Hero Container */
+.hero-section {
+    position: relative; /* Essential for background */
+    height: 600px;      /* Area height */
+    width: 100%;
+    overflow: hidden;   /* Cuts overflow */
+    border: 4px solid #fff;
+    box-shadow: 8px 8px 0px #000;
+    margin-bottom: 60px;
+    background-color: #000;
+    /* Centers text in the middle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 2. Text in foreground */
+.hero-content {
+    position: relative;
+    z-index: 10; /* Text IN FRONT of images */
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-content .tag {
+    background-color: #00ff48;
+    color: #000;
+    padding: 5px 10px;
+    font-size: 10px;
+    display: inline-block;
+    margin-bottom: 15px;
+    box-shadow: 2px 2px 0px #000;
+}
+
+.hero-content h1 {
+    font-size: 24px;
+    color: #fff;
+    text-shadow: 4px 4px 0px #000;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.hero-content p {
+    color: #e0e0e0;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+/* Area containing background images               */
+.scrolling-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Behind the text */
+}
+
+/* The moving track (Animation)     */
+.scrolling-track {
+    display: flex;
+    width: 200%; /* Double width to hold repetitions */
+    height: 100%;
+    animation: scrollHero 20s linear infinite; 
+}
+
+/* 5. Individual images */
+.slide-item {
+    flex: 1; 
+    height: 100%;
+    /* Small discrete line between images*/
+    border-right: 2px solid rgba(255,255,255,0.2); 
+}
+
+.slide-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* 6. Dark filter (Overlay) */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Darkens to 60% */
+    z-index: 2; /*In front of images, behind text */
+}
+
+/* 7. Animation definition */
+@keyframes scrollHero {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /*Scrolls to halfway */
+}
+
+/* Bouton Play Now / Play Now Button */
+.play-link-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 15px 30px;
+    background-color: #fff;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    border: 4px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+}
+
+.play-link-btn:hover {
+    background-color: #00ff48;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #000;
+}
+
+/* User History Page Styles */
+.dashboard-body {
+    background-color: #1a1a24;
+    background-image: url('../images/dashboaard.png');
+    background-repeat: repeat;
+    animation: moveSpace 40s linear infinite;
+    min-height: 100vh; /* Keep this to ensure it takes full viewport height */
+}
+
+.user-history-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    /* Removed flex: 1 to prevent stretching */
+}
+
+/* Big blue board */
+.history-board {
+    display: flex;
+    flex-direction: column;
+    border: 4px solid #ffffff;
+    box-shadow: 8px 8px 0px #000;
+    background: #191f7a;
+    position: relative;
+    padding-bottom: 90px;
+    max-height: 86vh; 
+
+        animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Inner layout */
+.history-content {
+  flex: 1;
+  padding: 22px;
+  display: flex;
+}
+
+/* Black main panel */
+.history-panel {
+  flex: 1;
+  background: #050512;
+  border: 4px solid #ffffff;
+  box-shadow: 6px 6px 0px #000;
+  padding: 14px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Column headers */
+.history-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.history-columns .col {
+  background: #00ff48;
+  color: #000;
+  padding: 14px 10px;
+  border: 3px solid #ffffff;
+  font-size: 16px;
+  box-shadow: 2px 2px 0px #000;
+  font-weight: bold;
+}
+
+.history-body {
+    flex: 1; 
+    padding: 10px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.03), rgba(255,255,255,0.00) 70%);
+}
+
+/* dashed "empty data" indicator */
+.history-body::after {
+  content: "";
+  display: block;
+  height: 6px;
+  border-top: 2px dashed rgba(255,255,255,0.18);
+  margin-top: 6px;
+}
+
+/* Rows */
+.history-row {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.history-cell {
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  padding: 12px 10px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 2px 2px 0px #000;
+  font-size: 12px;
+  line-height: 1.05;
+}
+
+/* Hover Effect */
+.history-row:hover .history-cell {
+  border-color: rgba(191, 246, 255, 0.95);
+}
+
+/* Pagination*/
+.history-pagination {
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Pagination buttons */
+.page-btn {
+  background: #00ff48;
+  border: 3px solid #fff;
+  box-shadow: 2px 2px 0px #000;
+  padding: 8px 12px;
+  font-size: 10px;
+  text-decoration: none;
+  color: #000;
+}
+
+.page-btn.active {
+  background: #bff6ff;
+}
+
+.page-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .history-columns,
+  .history-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* =========================================
+   1. GLOBAL & BODY STYLES
+   ========================================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Press Start 2P', cursive;
+    height: 100vh;
+    color: white;
+    overflow: hidden; /* Prevents scrolling for the main UI */
+    background-color: #1a1a24;
+}
+
+/* =========================================
+   2. HEADER & NAVIGATION
+   ========================================= */
+.main-header {
+    background-color: #000;
+    border-bottom: 4px solid #fff;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0px 4px 0px rgba(0,0,0,0.5);
+}
+
+.main-header .logo {
+    color: #a4ebf3;
+    font-size: 16px;
+    text-shadow: 2px 2px 0px #fff;
+}
+
+.main-header ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+.main-header a {
+    color: #fff;
+    font-size: 10px;
+    padding: 10px;
+    text-decoration: none;
+    border: 2px solid transparent;
+}
+
+.main-header a:hover, 
+.main-header a.active {
+    border-color: #00ff48;
+    color: #00ff48;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   3. LAYOUT CONTAINERS
+   ========================================= */
+.main-container {
+    display: grid;
+    height: calc(100vh - 80px); /* Adjusts for header height */
+    width: 100%;
+    place-items: center; 
+    position: relative;
+    z-index: 10;
+}
+
+/* The Background Box */
+.pixel-box {
+    background-color: rgba(0, 0, 0, 0.4); 
+    border: 4px solid #fff;
+    padding: 40px;
+    width: 95%;
+    max-width: 420px;
+    box-shadow: 8px 8px 0px #000; 
+    
+    /* Flexbox to center the circle and form inside */
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   4. PROFILE CIRCLE
+   ========================================= */
+.profile-circle {
+    width: 120px;
+    height: 120px;
+    background-color: #000;
+    border: 6px solid #fff;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px; /* Space between profile image and form */
+    box-shadow: 6px 6px 0px #000;
+}
+
+#profile-display {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+}
+
+/* =========================================
+   5. UPLOAD PHOTO BUTTON STYLING (Label)
+   ========================================= */
+.upload-btn {
+    background-color: #1a1a24;
+    color: #a4ebf3;
+    border: 2px solid #fff;
+    padding: 7px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 5px;
+    cursor: pointer;
+    margin-top: 5px; /* Space between profile and button */
+    width: 25%;
+    text-align: center;
+    box-sizing: border-box;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.upload-btn:hover {
+    background-color: #00ff48;
+    color: #000;
+}
+
+
+/* =========================================
+   6. FORM ELEMENTS
+   ========================================= */
+.user-info-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.user-info-form label {
+    font-size: 10px;
+    color: #a4ebf3;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.user-info-form input {
+    width: 100%;
+    padding: 12px;
+    background-color: #000;
+    border: 2px solid #fff;
+    color: #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    margin-bottom: 10px; /* Reduced margin for tighter layout */
+    box-sizing: border-box;
+}
+
+.user-info-form input:focus {
+    border-color: #00ff48;
+    outline: none;
+}
+
+/* =========================================
+   7. BUTTON GROUP
+   ========================================= */
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 20px; /* Adjusted space between buttons */
+    gap: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    border: 4px solid #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #000;
+    transition: all 0.1s;
+}
+
+button[type="submit"] {
+    background-color: #a4ebf3;
+    color: #000;
+}
+
+.delete-btn {
+    background-color: #a4ebf3;
+    color: #000;
+}
+
+.delete-btn:hover {
+    background-color: #ff4b4b;
+    color: #fff;
+}
+
+button:hover {
+    background-color: #00ff48;
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000;
+}
+/* ========================================= */
+/* NOUVEAU BACKGROUND (Image unique)         */
+/* ========================================= */
+/* ========================================= */
+/* BACKGROUND INFINI + MIROIR (CORRIGÉ)      */
+/* ========================================= */
+/* ========================================= */
+/* BACKGROUND LOGIN (CORRECTION FINALE)      */
+/* ========================================= */
+
+.login-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 400%;       /* 4 images = 400% */
+    height: 100%;
+    z-index: -1;
+    display: flex;
+    
+    /* Animation fluide */
+    animation: scrollLogin 40s linear infinite; 
+    will-change: transform; 
+}
+
+.login-background img {
+    width: 25%;        /* 100% divisé par 4 images = 25% */
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* L'effet miroir pour les images paires */
+.login-background .flipped {
+    transform: scaleX(-1);
+}
+
+/* L'animation */
+@keyframes scrollLogin {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        /* On déplace de 50% du conteneur total.
+           50% de 400% = 200% (soit exactement 2 images).
+           Donc on arrive sur la 3ème image (Normale) 
+           qui est identique à la 1ère. Boucle parfaite ! */
+        transform: translateX(-50%);
+    }
+}

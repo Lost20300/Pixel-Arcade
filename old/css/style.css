@@ -1,0 +1,194 @@
+/* 1. CONFIGURATION GLOBALE ET IMAGE DE FOND */
+/* 1. GLOBAL CONFIGURATION AND BACKGROUND IMAGE */
+body {
+    margin: 0;
+    padding: 0;
+    /* Police Pixel (doit correspondre au lien Google Fonts dans le HTML) */
+    /* Pixel Font (must match the Google Fonts link in the HTML) */
+    font-family: 'Press Start 2P', cursive; 
+    
+    /* Mettez votre image Canva ici. */
+    /* Put your Canva image here. */
+    /* Assurez-vous que votre image est dans un dossier "images" */
+    /* Ensure your image is in an "images" folder */
+    background-image: url('../images/sign.jpg'); 
+    
+    background-size: cover;      /* L'image couvre tout l'écran / Image covers the entire screen */
+    background-position: center; /* L'image est centrée / Image is centered */
+    background-repeat: no-repeat;
+    height: 100vh;               /* Prend 100% de la hauteur de la fenêtre / Takes 100% of viewport height */
+    color: white;                /* Texte blanc par défaut / White text by default */
+}
+
+/* 2. MISE EN PAGE AVEC CSS GRID (OBLIGATOIRE POUR LE DEVOIR) */
+/* 2. LAYOUT WITH CSS GRID (MANDATORY FOR ASSIGNMENT) */
+/* Cette classe est utilisée sur la div qui entoure tout */
+/* This class is used on the wrapping div */
+.main-container {
+    display: grid;
+    height: 100%;
+    width: 100%;
+    /* Cette ligne magique centre le contenu horizontalement et verticalement */
+    /* This magic line centers content horizontally and vertically */
+    place-items: center; 
+}
+
+/* 3. LA BOÎTE "PIXEL ART" */
+/* 3. THE "PIXEL ART" BOX */
+.pixel-box {
+    background-color: rgba(0, 0, 0, 0.500); /* Fond violet très sombre, presque opaque / Very dark violet background, almost opaque */
+    border: 4px solid #fff;       /* Bordure blanche épaisse / Thick white border */
+    padding: 40px;
+    width: 90%;          /* S'adapte aux petits écrans / Adapts to small screens */
+    max-width: 400px;    /* Reste joli sur les grands écrans / Stays nice on large screens */
+    text-align: center;
+    margin-bottom: 120px;
+    
+    /* L'effet Pixel : Une ombre noire solide, sans flou (0px blur) */
+    /* The Pixel Effect: Solid black shadow, no blur (0px blur) */
+    box-shadow: 8px 8px 0px #000; 
+}
+
+/* Titre dans la boîte */
+/* Title inside the box */
+h2 {
+    color: #a4ebf3; /* Un bleu cyan clair qui rappelle vos nuages / Light cyan blue reminding of your clouds */
+    margin-top: 0;
+    font-size: 24px;
+    text-shadow: 2px 2px 0px #000; /* Ombre sur le texte / Text shadow */
+    margin-bottom: 30px;
+}
+
+/* 4. STYLE DES FORMULAIRES */
+/* 4. FORM STYLING */
+form {
+    display: flex;
+    flex-direction: column; /* Aligne les éléments verticalement / Aligns items vertically */
+    gap: 15px;              /* Espace entre les champs / Space between fields */
+}
+
+label {
+    text-align: left;
+    font-size: 12px;
+    color: #e0e0e0;
+    margin-bottom: 0px;
+}
+
+/* Les champs de texte (Inputs) */
+/* The text fields (Inputs) */
+input {
+    padding: 15px;
+    background-color: #000;       /* Fond noir / Black background */
+    border: 2px solid #a4ebf3;    /* Bordure cyan / Cyan border */
+    color: #fff;
+    font-family: 'Press Start 2P', cursive; /* Police pixel dans le champ / Pixel font inside the field */
+    font-size: 10px;
+    outline: none;                /* Enlève le contour bleu par défaut du navigateur / Removes default browser blue outline */
+}
+
+input:focus {
+    background-color: #222;       /* Changement de couleur quand on clique / Color change on click/focus */
+    border-color: #fff;
+}
+
+/* 5. LE BOUTON D'ACTION */
+/* 5. ACTION BUTTON */
+button {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #a4ebf3;    /* Fond cyan / Cyan background */
+    border: 4px solid #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    color: #000;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #000; /* Ombre dure / Hard shadow */
+}
+
+button:hover {
+    background-color: #fff;
+    transform: translate(2px, 2px); /* Effet d'enfoncement / Pressed effect */
+    box-shadow: 2px 2px 0px #000;
+}
+
+/* 6. LIENS (Login, etc.) */
+/* 6. LINKS (Login, etc.) */
+a {
+    color: #00ff48;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #fff;
+}
+
+.small-text {
+    font-size: 10px;
+    margin-top: 20px;
+    line-height: 1.5;
+}
+
+/* --- RESPONSIVE DESIGN (Pour mobile et petites fenêtres) --- */
+/* --- RESPONSIVE DESIGN (For mobile and small windows) --- */
+@media (max-width: 600px) {
+    .pixel-box {
+        padding: 20px; /* Moins de marge intérieure sur petit écran / Less padding on small screens */
+    }
+
+    h2 {
+        font-size: 18px; /* Titre plus petit / Smaller title */
+    }
+
+    input, button {
+        padding: 10px; /* Boutons moins gros / Smaller buttons */
+    }
+}
+
+/* ========================================= */
+/* STYLE SPÉCIFIQUE POUR LE LOGIN        */
+/* SPECIFIC STYLE FOR LOGIN              */
+/* ========================================= */
+
+/* 1. Change l'image de fond uniquement pour cette page */
+/* 1. Changes background image only for this page */
+body.login-bg {
+    background-image: url('../images/login.png');
+    /* L'image est un peu différente, on l'ajuste pour voir la ville en bas */
+    /* The image is slightly different, adjusted to see the city at the bottom */
+    background-position: center bottom; 
+}
+
+/* 2. Change les couleurs en JAUNE (pour matcher l'étoile) */
+/* 2. Change colors to YELLOW/GOLD (to match the star) */
+/* Le titre / The title */
+body.login-bg h2 {
+    color: #00ff48; /* Jaune or / Gold (Neon Green in code) */
+    text-shadow: 2px 2px 0px #00ff48; /* Ombre rétro / Retro shadow */
+}
+
+/* Les bordures des champs / Field borders */
+body.login-bg input {
+    border-color: #00ff48;
+}
+
+/* Le bouton / The button */
+body.login-bg button {
+    background-color: #00ff48;
+    color: #000;
+}
+body.login-bg label {
+    margin-bottom: 0px;
+}
+
+/* Le bouton au survol (souris dessus) */
+/* The button on hover (mouse over) */
+body.login-bg button:hover {
+    background-color: #fff;
+    box-shadow: 2px 2px 0px #00ff48;
+}
+
+/* Les liens / The links */
+body.login-bg a {
+    color: #00ff48;
+}
